@@ -79,13 +79,29 @@ ScrollReveal().reveal(".price__card", {
 //appointmentcomponent
 
 function myFunction() {
+  if (typeof closeDiet === "function") {
+    closeDiet();
+  }
   const booking = document.querySelector(".appointmentcomponent");
-  booking.classList.add("openprofile");
+  const backdrop = document.getElementById("appointmentBackdrop");
+  if (booking) booking.classList.add("openprofile");
+  if (backdrop) backdrop.classList.add("open");
 }
 
 function Removebook() {
   const booking = document.querySelector(".appointmentcomponent");
-  booking.classList.remove("openprofile");
+  const backdrop = document.getElementById("appointmentBackdrop");
+  if (booking) booking.classList.remove("openprofile");
+  if (backdrop) backdrop.classList.remove("open");
 }
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    Removebook();
+    if (typeof closeDiet === "function") {
+      closeDiet();
+    }
+  }
+});
 
 

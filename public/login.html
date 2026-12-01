@@ -46,9 +46,21 @@
 
           if (response.ok) {
             console.log("Redirecting to:", data.redirect);
+            if (data.userId) {
+              localStorage.setItem("userId", data.userId);
+            }
+            if (data.userName) {
+              localStorage.setItem("userName", data.userName);
+            }
+            if (data.userEmail) {
+              localStorage.setItem("userEmail", data.userEmail);
+            }
+            localStorage.setItem("isPremium", String(Boolean(data.isPremium)));
             // For trainers, store the trainerId; for users, trainerId is null.
             if (data.role === "trainer" && data.trainerId) {
               localStorage.setItem("trainerId", data.trainerId);
+            } else {
+              localStorage.removeItem("trainerId");
             }
             window.location.href = data.redirect; // This should navigate to /user_dashboard.html
           } else {

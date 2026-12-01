@@ -1,287 +1,276 @@
+.premium-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #e8f8f0;
+    color: #056e43;
+    border: 1px solid #a7ebd0;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
 
-
-.premium-servies{
+.premium-servies {
     display: flex;
     flex-direction: column;
-    
+    gap: 1.25rem;
 }
 
-#premium-servies-buttons{
+.premium-servies-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.service-card-btn {
     display: flex;
-}
-#premium-servies-btn{
-    height: 100%;
-    justify-content: center;
-    font-weight: 600;
-    font-size: 16px;
-    padding: 16px 32px;
-    background-color: #00ce79;
-    text-decoration: none;
-    border: 1px solid white;
-    border-radius: 0px;
-    transition: all 0.5s;
-}
-
-#premium-servies-btn:hover{
-    background-color: #056e43;
-    border: 1px solid #000;
-}
-
-#premium-servies-btn span i{
-    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 20px 22px;
+    background: linear-gradient(135deg, #4f1d76 0%, #8b2cf5 100%);
     color: #ffffff;
-    width: 10px;
-    animation: arrow1  1s infinite alternate-reverse linear ;
-    font-size: 20px;
-
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(79, 29, 118, 0.24);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    font-family: inherit;
+    height: auto;
 }
 
-@keyframes arrow1{
- from{font-size: 15px;}
- to{font-size: 20px;}
+.service-card-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(79, 29, 118, 0.34);
+    filter: brightness(1.06);
 }
 
+.service-card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
 
-/* appointmentcomponent */
+.service-card-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.service-card-sub {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 400;
+}
+
+.service-card-arrow {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+/* Appointment Drawer & Backdrop */
+.drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 999;
+    display: none;
+}
+
+.drawer-backdrop.open {
+    display: block;
+}
+
 .appointmentcomponent {
-    position: absolute;
-    right: 0px;
-    top: 0px;
-    /* height: 100vh; */
-    width: 78px;
-    background-color: #fff;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    width: 400px;
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100vh;
+    width: min(440px, 100vw);
+    background-color: #ffffff;
+    padding: 24px;
+    box-shadow: -8px 0 30px rgba(15, 23, 42, 0.18);
     display: none;
     flex-direction: column;
-    z-index: 2;
-    font-size: 10px;
-    transition: all 0.5s ease;
+    z-index: 1000;
+    overflow-y: auto;
+    box-sizing: border-box;
 }
 
-.openprofile{
+.appointmentcomponent.openprofile {
     display: flex;
-    
 }
 
-.appointmentcomponent #profile-heading{
+.appointmentcomponent #profile-heading {
     display: flex;
-    width:100%;
-    
-
-    
-}
-#profile-heading #closeBtn{
-    background-color: #007BFF;
-    height: 30px;
-    width: 100px;
-    display: flex;
-    justify-content: center;
     align-items: center;
-    margin-left: 100px;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
 }
-.appointmentcomponent form{
-    height: 100%;
+
+.appointmentcomponent #profile-heading h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    color: #0f172a;
+}
+
+.appointmentcomponent #closeBtn {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    height: auto;
+    width: auto;
+    margin: 0;
+    transition: background-color 0.2s;
+}
+
+.appointmentcomponent #closeBtn:hover {
+    background-color: #e2e8f0;
+}
+
+.appointmentcomponent form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     width: 100%;
-    display:flex;
-    flex-direction:column;
-    justify-content: space-evenly;
+}
+
+.appointment-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.appointment-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 
 .appointmentcomponent form label {
-    margin: 10px 0 5px;
-}
-.appointmentcomponent form input {
-    height: 30px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #334155;
+    margin: 0;
 }
 
+.appointmentcomponent form input,
 .appointmentcomponent form select {
-    height: 30px;
+    width: 100%;
+    height: 42px;
+    padding: 8px 12px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #0f172a;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    margin: 0;
+    font-family: inherit;
 }
 
-.appointmentcomponent input, select, button {
-    height: 10px;
-    padding: 10px;
-    margin-bottom: 10px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-    height: 10px;
+.appointmentcomponent form input:focus,
+.appointmentcomponent form select:focus {
+    outline: none;
+    border-color: #7c2ae8;
+    box-shadow: 0 0 0 3px rgba(124, 42, 232, 0.14);
 }
 
 .appointmentcomponent #buttonsubmit {
-    
-    background-color: #007BFF;
-    color: white;
+    margin-top: 8px;
+    height: 46px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #5b2182 0%, #9333ea 100%);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 999px;
     cursor: pointer;
-    height: 10px;
+    transition: filter 0.2s;
 }
 
-.appointmentcomponent button:hover {
-    background-color: #0056b3;
+.appointmentcomponent #buttonsubmit:hover {
+    filter: brightness(1.06);
 }
 
+@media (max-width: 480px) {
+    .appointment-row {
+        grid-template-columns: 1fr;
+    }
+}
 
-
-/* appointment success */
-
-.container-big{
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+/* Appointment success */
+.container-big {
+    font-family: "Poppins", Arial, sans-serif;
+    background: linear-gradient(135deg, #f0fdf4 0%, #f8fafc 100%);
     margin: 0;
-    padding: 0;
+    padding: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    
+    min-height: 100vh;
+    box-sizing: border-box;
 }
-
-
 
 .container-big .container {
     text-align: center;
     background-color: #ffffff;
-    padding: 40px;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 40px 32px;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+    max-width: 460px;
+    width: 100%;
 }
 
- .success-message h1 {
-    color: #28a745;
-    margin-bottom: 20px;
+.success-message h1 {
+    color: #16a34a;
+    margin: 0 0 12px;
+    font-size: 1.65rem;
 }
 
 .success-message p {
-    font-size: 16px;
-    margin-bottom: 30px;
+    font-size: 1rem;
+    color: #475569;
+    margin-bottom: 24px;
+    line-height: 1.6;
 }
 
-.container-big button {
-    background-color: #28a745;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
-    width: 100px;
-    height: 40px;
-    padding: 10px 20px 10px 20px ;
-}
-
-#backButton a{
-    text-decoration: none;
-    color: #000;
-}
-
-.container-big button:hover {
-    background-color: #218838;
-}
-
-
-
-
-
-
-/* ul{
-    text-decoration: none;
-    list-style: none;
-}
-
-.trainers-list{
-    height: 100%;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-
-}
-.trainer-grid{
-    height: 300px;
-    width: 900px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    box-shadow: 0px 0px 1px 1px black;
-    gap: 20px;
-}
-.trainer-grid .logo i{
-    font-size: 80px;
+.container-big .back-link-btn {
+    display: inline-block;
+    background-color: #16a34a;
     color: #ffffff;
-}
-.trainer-grid .logo{
-    height: 100%;
-    width: 40%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: black;
-}
-.trainer-grid #btn1 {
-    height: 100%;
-    width: 230px;
-    font-weight: 600;
-    font-size: 16px;
-    padding: 16px 32px;
-    background-color: #00ce79;
-    transition: 0.5s;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .trainer-grid #btn1:hover {
-    background-color: #03e989;
-  }
-
-  .trainer-book #btn1 a{
-    height: 100%;
-    width: 200px;
     text-decoration: none;
-    color: black;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-
-.trainer-details{
-    height: 100%;
-    width: 30%;
-    display: flex;
-    flex-direction: column;
-   
-    justify-content: center;
-}
-.trainer-book{
-    height: 100%;
-    width: 30%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 10px;
-}
-.trainer-book span{
-    width: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 28px;
+    transition: background-color 0.2s;
 }
 
-.trainer-book span i{
-    color: #000;
-    width: 30px;
-    animation: arrow  1s infinite alternate-reverse linear ;
-    font-size: 20px;
-
+.container-big .back-link-btn:hover {
+    background-color: #15803d;
 }
-
-@keyframes arrow{
- from{font-size: 15px;}
- to{font-size: 20px;}
-} */

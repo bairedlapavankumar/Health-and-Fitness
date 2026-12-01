@@ -3,10 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Premium Dashboard | Fitness</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="deit.css" />
     <link rel="stylesheet" href="premiumuser.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
     <link
       href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
       rel="stylesheet"
@@ -51,82 +57,130 @@
   </header>
     
 
+  <section class="af-hero-band compact">
+    <div class="af-hero-inner">
+      <div class="af-breadcrumb">
+        <i class="fa-solid fa-crown"></i>
+        <span>Active Premium Membership</span>
+      </div>
+      <h1 class="section__header">Your Smart Fitness Hub</h1>
+      <p class="section__description">
+        Book 1-on-1 trainer appointments, chat with your fitness assistant, and
+        calculate tailored daily calories &amp; macros in seconds.
+      </p>
+    </div>
+  </section>
+
   <section class="section__container class__container" id="class">
-        <h2 class="section__header">You Are a Premium User Now!!</h2>
-        <p class="section__description">"Thank you for subscribing! We're thrilled to have you on board and look forward to providing you with the best experience. 
-            If you have any questions or need assistance, we're here to help. Welcome to our community!"</p><br><br>
-        
-            
         <div class="premium-servies">
-          <div class="premium-servies-title" >
-            <h2 class="section__header">Services</h2>
+          <div class="premium-servies-title">
+            <h2 class="section__header">Premium Services</h2>
           </div>
-          <div class="premium-servies-buttons">    
-              <button id="premium-servies-btn" onclick="myFunction()"><a>Book an Appointment</a> <span><i class="fa-solid fa-arrow-right"></i></span></button>
-              <button id="premium-servies-btn" ><a href="bot.html">chat</a> <span><i class="fa-solid fa-arrow-right"></i></span></button>
-              <button id="premium-servies-btn" onclick="openDiet()"><a>Deit Calculation</a> <span><i class="fa-solid fa-arrow-right"></i></span></button>
+          <div class="premium-servies-buttons">
+              <button class="service-card-btn" type="button" onclick="myFunction()">
+                <span class="service-card-text">
+                  <span class="service-card-title">Book an Appointment</span>
+                  <span class="service-card-sub">Schedule a 1-on-1 call or video session</span>
+                </span>
+                <span class="service-card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+              </button>
+              <a class="service-card-btn" href="bot.html">
+                <span class="service-card-text">
+                  <span class="service-card-title">Fitness Chat Assistant</span>
+                  <span class="service-card-sub">Instant workout &amp; guidance chat</span>
+                </span>
+                <span class="service-card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+              </a>
+              <button class="service-card-btn" type="button" onclick="openDiet()">
+                <span class="service-card-text">
+                  <span class="service-card-title">Diet Calculation</span>
+                  <span class="service-card-sub">Personalized calorie &amp; macro plan</span>
+                </span>
+                <span class="service-card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+              </button>
           </div>
         </div>
- 
-      
-    
-    <div class="appointmentcomponent " >
+  </section>
+
+    <div class="drawer-backdrop" id="appointmentBackdrop" onclick="Removebook()"></div>
+    <div class="appointmentcomponent" id="appointmentDrawer" role="dialog" aria-modal="true" aria-labelledby="appointmentModalTitle">
       <div id="profile-heading">
-        <h2>Book an Appointment</h2>
-        <button id="closeBtn" class="close-btn" onclick="Removebook()">&times; Close</button>
+        <h2 id="appointmentModalTitle">Book an Appointment</h2>
+        <button id="closeBtn" class="close-btn" type="button" onclick="Removebook()">&times; Close</button>
       </div>
       <form id="profileForm" action="/userappointment" method="post">
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" value="" required>
-      
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" value="" required>
-      
-        <label for="trainerId">Trainer:</label>
-        <select id="trainerId" name="trainerId" required>
-          <option value="">Select a Trainer</option>
-        </select>
-          
-        <label for="gender">Gender:</label>
-        <select id="gender" name="gender">
-          <option value="male">Male</option>
-          <option value="female">Female</option>
-          <option value="other">Other</option>
-        </select>
-      
-        <label for="age">Age:</label>
-        <input type="number" id="age" name="age" min="1" max="120" value="">
-      
-        <label for="date">Date:</label>
-        <input type="date" id="date" name="date" value="" required>
-      
-        <label for="time">Time:</label>
-        <input type="time" id="time" name="time" value="" required>
-        
-        <label for="appointmentType">Appointment Type:</label>
-        <select id="appointmentType" name="appointmentType">
-          <option value="callappointment">Call Appointment (Mobile)</option>
-          <option value="videoappointment">Video Appointment (Google Meet)</option>
-        </select>
-        
-        <label for="appointmentPhone">Mobile Number:</label>
-        <input type="number" id="appointmentPhone" name="appointmentPhone" min="6000000000" max="9999999999" value="" required>
-      
-        <button class="submit" id="buttonsubmit" type="submit">Save Changes</button>
+        <div class="appointment-field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="appointment-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="appointment-field">
+          <label for="trainerId">Trainer</label>
+          <select id="trainerId" name="trainerId" required>
+            <option value="">Select a Trainer</option>
+          </select>
+        </div>
+
+        <div class="appointment-row">
+          <div class="appointment-field">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="appointment-field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="1" max="120" placeholder="Age">
+          </div>
+        </div>
+
+        <div class="appointment-row">
+          <div class="appointment-field">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+
+          <div class="appointment-field">
+            <label for="time">Time</label>
+            <input type="time" id="time" name="time" required>
+          </div>
+        </div>
+
+        <div class="appointment-field">
+          <label for="appointmentType">Appointment Type</label>
+          <select id="appointmentType" name="appointmentType">
+            <option value="callappointment">Call Appointment (Mobile)</option>
+            <option value="videoappointment">Video Appointment (Google Meet)</option>
+          </select>
+        </div>
+
+        <div class="appointment-field">
+          <label for="appointmentPhone">Mobile Number</label>
+          <input type="tel" id="appointmentPhone" name="appointmentPhone" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" required>
+        </div>
+
+        <button class="submit" id="buttonsubmit" type="submit">Confirm Appointment</button>
       </form>
-      
+
       <script>
         // Fetch available trainers and populate the dropdown
         async function loadTrainers() {
           try {
             const response = await fetch('/api/trainers');
             const trainers = await response.json();
-            console.log("Trainers loaded:", trainers); // Debug log
             const trainerSelect = document.getElementById('trainerId');
-        
+
             trainers.forEach(trainer => {
               const option = document.createElement('option');
-              option.value = trainer._id;  // Should be a valid 24-character ObjectId
+              option.value = trainer._id;
               option.textContent = trainer.name;
               trainerSelect.appendChild(option);
             });
@@ -134,39 +188,45 @@
             console.error('Error fetching trainers:', error);
           }
         }
-        
+
         // Validate form before submission to ensure a trainer is selected
         document.getElementById("profileForm").addEventListener("submit", function (event) {
           const trainerId = document.getElementById("trainerId").value;
-          console.log("Selected Trainer ID:", trainerId);
           if (!trainerId) {
             event.preventDefault();
             alert("Please select a trainer.");
           }
         });
-        
-        // Autofill user email (if logged in) and load trainers
+
+        // Autofill user name/email (if logged in), set min date, and load trainers
         document.addEventListener("DOMContentLoaded", function () {
           loadTrainers();
-          const loggedInEmail = localStorage.getItem("userEmail"); // Assuming user email is stored on login
+          const loggedInName = localStorage.getItem("userName");
+          const loggedInEmail = localStorage.getItem("userEmail");
+          if (loggedInName) {
+            document.getElementById("name").value = loggedInName;
+          }
           if (loggedInEmail) {
             document.getElementById("email").value = loggedInEmail;
           }
+          const dateInput = document.getElementById("date");
+          if (dateInput) {
+            dateInput.min = new Date().toISOString().split("T")[0];
+          }
         });
       </script>
-      
-    </div>  
+    </div>
 
     <section class="section__container client__container" id="client">
       <h2 class="section__header">Trainers</h2>
-      <p >
+      <p>
         Our trainers are more than just experts in exercise; they are passionate
-          about helping you achieve your health and fitness goals. Our trainers are 
+          about helping you achieve your health and fitness goals. Our trainers are
           equipped to tailor workout programs to meet your unique needs.<br><br>
           <ul style="list-style: none; color: #383737;">
             <li><b>Personal Training:</b> Create customized workout plans just for you.</li>
-            <li><b>Virtual Trainering:</b> Provide guided workouts through videos or audio instructions.</li>
-            <li><b>Specialized Trainering:</b> Focus on specific types of exercise like yoga or strength training.</li>
+            <li><b>Virtual Training:</b> Provide guided workouts through videos or audio instructions.</li>
+            <li><b>Specialized Training:</b> Focus on specific types of exercise like yoga or strength training.</li>
             <li><b>Nutrition Coaching:</b> Offer diet and nutrition advice to complement your fitness goals.</li>
             <li><b>Community Training:</b> Share workouts and challenges within a fitness community for support and motivation.</li>
             <li><b>AI Training:</b> Use technology to adjust workouts based on your progress and feedback.</li>
@@ -359,75 +419,104 @@
       </div>
     </section>
   
-    <div class="deit-container">
-      <div class="deit-container-inner">
+    <div class="deit-container" onclick="if (event.target === this) closeDiet()">
+      <div class="deit-container-inner" role="dialog" aria-modal="true" aria-labelledby="dietModalTitle">
       <div class="deit-container-title">
-        <h1>Diet Plan Calculator</h1>
-        <button onclick="closeDiet()">Close</button>
+        <h1 id="dietModalTitle">Diet Plan Calculator</h1>
+        <button class="diet-close-btn" type="button" onclick="closeDiet()">&times; Close</button>
       </div>
-      
-      <form id="dietForm">
-          <!-- First Row -->
-          <div class="row">
-              <label for="user-age">Age:</label>
-              <input type="number" id="user-age"  name="user-age" required>
 
-              <label for="user-weight">Weight (kg):</label>
-              <input type="number" id="user-weight" name="user-weight" required>
+      <form id="dietForm" onsubmit="event.preventDefault(); calculateDiet();">
+          <div class="diet-grid-3">
+              <div class="diet-field">
+                <label for="user-age">Age (years)</label>
+                <input type="number" id="user-age" name="user-age" min="10" max="120" placeholder="e.g. 25" required>
+              </div>
 
-              <label for="user-height">Height (cm):</label>
-              <input type="number" id="user-height" name="user-height" required>
+              <div class="diet-field">
+                <label for="user-weight">Weight (kg)</label>
+                <input type="number" id="user-weight" name="user-weight" min="20" max="300" step="0.1" placeholder="e.g. 70" required>
+              </div>
+
+              <div class="diet-field">
+                <label for="user-height">Height (cm)</label>
+                <input type="number" id="user-height" name="user-height" min="80" max="250" step="0.1" placeholder="e.g. 175" required>
+              </div>
           </div>
 
-          <!-- Second Row -->
-          <div class="row">
-              <label for="goal">Goal:</label>
-              <select id="goal" name="goal">
-                  <option value="gain">Gain weight</option>
-                  <option value="lose">Lose weight</option>
-              </select>
+          <div class="diet-grid-2">
+              <div class="diet-field">
+                <label for="goal">Goal</label>
+                <select id="goal" name="goal">
+                    <option value="gain">Gain weight</option>
+                    <option value="lose">Lose weight</option>
+                </select>
+              </div>
 
-              <label for="diet">Diet Type:</label>
-              <select id="diet" name="diet">
-                  <option value="veg">Vegetarian</option>
-                  <option value="non-veg">Non-Vegetarian</option>
-              </select>
+              <div class="diet-field">
+                <label for="diet">Diet Type</label>
+                <select id="diet" name="diet">
+                    <option value="veg">Vegetarian</option>
+                    <option value="non-veg">Non-Vegetarian</option>
+                </select>
+              </div>
           </div>
 
-          <!-- Third Row -->
-          <div class="row">
-              <label for="activity">Activity Level:</label>
-              <select id="activity" name="activity">
-                  <option value="sedentary">Sedentary</option>
-                  <option value="light">Lightly active</option>
-                  <option value="moderate">Moderately active</option>
-                  <option value="active">Very active</option>
-                  <option value="extra">Extra active</option>
-              </select>
+          <div class="diet-grid-2">
+              <div class="diet-field">
+                <label for="activity">Activity Level</label>
+                <select id="activity" name="activity">
+                    <option value="sedentary">Sedentary</option>
+                    <option value="light">Lightly active</option>
+                    <option value="moderate">Moderately active</option>
+                    <option value="active">Very active</option>
+                    <option value="extra">Extra active</option>
+                </select>
+              </div>
 
-              <label for="focus">Focus Area:</label>
-              <select id="focus" name="focus">
-                  <option value="arms">Arms</option>
-                  <option value="chest">Chest</option>
-                  <option value="legs">Legs</option>
-                  <option value="muscle">Muscle Gain</option>
-                  <option value="fat-loss">Fat Loss</option>
-                  <option value="full-body">Full Body</option>
-              </select>
+              <div class="diet-field">
+                <label for="focus">Focus Area</label>
+                <select id="focus" name="focus">
+                    <option value="arms">Arms</option>
+                    <option value="chest">Chest</option>
+                    <option value="legs">Legs</option>
+                    <option value="muscle">Muscle Gain</option>
+                    <option value="fat-loss">Fat Loss</option>
+                    <option value="full-body">Full Body</option>
+                </select>
+              </div>
           </div>
 
-          <button type="button" onclick="calculateDiet()">Calculate</button>
+          <div id="dietError" class="diet-error" role="alert"></div>
+
+          <button class="diet-submit-btn" type="submit">Calculate Diet Plan</button>
       </form>
 
-      <div id="results">
-          <h2>Results:</h2>
-          <p id="calories">Calories: -</p>
-          <p id="protein">Protein: -</p>
-          <p id="carbs">Carbohydrates: -</p>
-          <p id="fats">Fats: -</p>
-          <p id="dietType">Diet Type: -</p>
-          <p id="focusArea">Focus Area: -</p>
-          <p id="foodSuggestions">Food Suggestions: -</p>
+      <div id="results" class="diet-results">
+          <h2>Recommended Daily Targets</h2>
+          <div class="macro-cards">
+              <div class="macro-card">
+                  <span class="macro-label">Calories</span>
+                  <span class="macro-value" id="calories">-</span>
+              </div>
+              <div class="macro-card">
+                  <span class="macro-label">Protein</span>
+                  <span class="macro-value" id="protein">-</span>
+              </div>
+              <div class="macro-card">
+                  <span class="macro-label">Carbs</span>
+                  <span class="macro-value" id="carbs">-</span>
+              </div>
+              <div class="macro-card">
+                  <span class="macro-label">Fats</span>
+                  <span class="macro-value" id="fats">-</span>
+              </div>
+          </div>
+          <div class="diet-summary-list">
+              <p id="dietType">Diet Type: -</p>
+              <p id="focusArea">Focus Area: -</p>
+              <p id="foodSuggestions">Food Suggestions: -</p>
+          </div>
       </div>
     </div>
   </div>

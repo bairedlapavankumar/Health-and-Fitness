@@ -12,35 +12,54 @@
     href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"
   />
   <link rel="stylesheet" href="styles.css" />
-  <title>Trainer Dashboard</title>
+  <title>Trainer Dashboard | Fitness</title>
   <style>
+    .trainer-main {
+      max-width: 1200px;
+      margin: 2.5rem auto;
+      padding: 0 1.25rem;
+    }
+    .table-card {
+      background: #ffffff;
+      border: 1px solid #e8e0f3;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(59, 20, 67, 0.08);
+      overflow-x: auto;
+      padding: 1.25rem;
+    }
     table {
       border-collapse: collapse;
       width: 100%;
-      margin-top: 20px;
-    }
-    table, th, td {
-      border: 1px solid #ccc;
+      min-width: 760px;
     }
     th, td {
-      padding: 8px;
+      padding: 12px 14px;
       text-align: left;
+      border-bottom: 1px solid #f1eef7;
+      font-size: 0.92rem;
+    }
+    th {
+      background: #f7f4fb;
+      color: #3b1443;
+      font-weight: 600;
     }
     .no-appointments {
-      margin-top: 20px;
-      font-weight: bold;
-      color: red;
+      margin-top: 16px;
+      font-weight: 600;
+      color: #5b2182;
     }
     .email-btn {
-      background-color: #007bff;
-      color: white;
+      background: linear-gradient(135deg, #5b2182 0%, #9333ea 100%);
+      color: #ffffff;
       border: none;
-      padding: 5px 10px;
+      padding: 8px 14px;
       cursor: pointer;
-      border-radius: 4px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
     }
     .email-btn:hover {
-      background-color: #0056b3;
+      filter: brightness(1.08);
     }
   </style>
 </head>
@@ -62,26 +81,42 @@
     </nav>
   </header>
 
-  <h2>Booked Appointments</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Gender</th>
-        <th>Age</th>
-        <th>Date</th>
-        <th>Time</th>
-        <th>Type</th>
-        <th>Phone</th>
-        <th>Action</th>
-      </tr>
-    </thead>
-    <tbody id="appointments-table">
-      <!-- Appointments will be injected here -->
-    </tbody>
-  </table>
-  <p id="no-appointments-message" class="no-appointments" style="display: none;">No appointments found.</p>
+  <section class="af-hero-band compact">
+    <div class="af-hero-inner">
+      <div class="af-breadcrumb">
+        <i class="ri-calendar-check-line"></i>
+        <span>Coach Portal</span>
+      </div>
+      <h1 class="section__header">Booked Appointments</h1>
+      <p class="section__description">
+        Review upcoming client sessions and share Google Meet or call details in one click.
+      </p>
+    </div>
+  </section>
+
+  <main class="trainer-main">
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Gender</th>
+            <th>Age</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Type</th>
+            <th>Phone</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="appointments-table">
+          <!-- Appointments will be injected here -->
+        </tbody>
+      </table>
+      <p id="no-appointments-message" class="no-appointments" style="display: none;">No appointments found.</p>
+    </div>
+  </main>
 
   <script>
     document.querySelector('.btn[data-open]').addEventListener('click', async () => {

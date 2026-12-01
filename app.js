@@ -1,10 +1,10 @@
-const express = require('express'); 
+const express = require('express');
 const path = require('path');
 const mongoose = require('mongoose');
 const bodyParser = require('body-parser');
 const bcrypt = require('bcrypt');
 
-const port = 3000;
+const port = process.env.PORT || 3000;
 const app = express();
 
 // Middleware to parse URL-encoded data and JSON payloads
@@ -15,10 +15,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 // MongoDB Connection
 const connectDB = async () => {
     try {
-        await mongoose.connect("mongodb://localhost:27017/fitness-application", {
-            useNewUrlParser: true,
-            useUnifiedTopology: true
-        });
+        const mongoUri = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/fitness-application";
+        await mongoose.connect(mongoUri);
         console.log("Database connected 🖇️ ✅");
     } catch (error) {
         console.error("Database connection failed ⚠️😖", error);
@@ -33,9 +31,28 @@ const userSchema = new mongoose.Schema({
     username: { type: String, unique: true, required: true },
     name: String,
     password: String,
-    role: { type: String, enum: ['user', 'trainer'], required: true }
+    role: { type: String, enum: ['user', 'trainer'], required: true },
+    isPremium: { type: Boolean, default: false },
+    premiumSince: { type: Date, default: null }
 });
 const User = mongoose.model('User', userSchema);
+
+// Payment Schema
+const paymentSchema = new mongoose.Schema({
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
+    customerName: { type: String, default: 'Guest' },
+    customerEmail: { type: String, default: '' },
+    plan: { type: String, default: 'Diet Planning & Trainers Monitoring' },
+    amount: { type: Number, required: true },
+    currency: { type: String, default: 'INR' },
+    paymentMethod: { type: String, enum: ['card', 'upi'], required: true },
+    cardLast4: { type: String, default: null },
+    upiId: { type: String, default: null },
+    transactionId: { type: String, unique: true, required: true },
+    status: { type: String, enum: ['completed', 'failed'], default: 'completed' },
+    createdAt: { type: Date, default: Date.now }
+});
+const Payment = mongoose.model('Payment', paymentSchema);
 
 // Appointment Schema
 const appointmentSchema = new mongoose.Schema({
@@ -92,6 +109,10 @@ app.post('/login', async (req, res) => {
         console.log(`Login successful for: ${username}`);
         res.json({
             role: user.role,
+            userId: user._id,
+            userName: user.name || user.username,
+            userEmail: user.email,
+            isPremium: Boolean(user.isPremium),
             redirect: user.role === 'user' ? '/user_dashboard.html' : '/trainer_dashboard.html',
             trainerId: user.role === 'trainer' ? user._id : null
         });
@@ -104,8 +125,8 @@ app.post('/login', async (req, res) => {
 app.post('/logout', (req, res) => {
     // Remove the trainerId from localStorage on the client-side (this will be handled in JavaScript)
     res.json({ success: true, message: 'Logged out successfully' });
-  });
-  
+});
+
 app.post('/userappointment', async (req, res) => {
     try {
         const { name, email, trainerId, gender, age, date, time, appointmentType, appointmentPhone } = req.body;
@@ -192,6 +213,130 @@ app.get('/api/trainers', async (req, res) => {
         res.json(trainers);
     } catch (err) {
         res.status(500).json({ error: `Error fetching trainers: ${err.message}` });
+    }
+});
+
+function validateCardDetails({ cardNumber, expirationDate, cvv }) {
+    const cleanCard = String(cardNumber || '').replace(/[\s-]/g, '');
+    if (!/^\d{13,19}$/.test(cleanCard)) {
+        return { valid: false, error: 'Enter a valid 13 to 19 digit card number.' };
+    }
+    const expMatch = String(expirationDate || '').trim().match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+    if (!expMatch) {
+        return { valid: false, error: 'Enter a valid expiration date in MM/YY format.' };
+    }
+    const expMonth = Number(expMatch[1]);
+    const expYear = 2000 + Number(expMatch[2]);
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const currentMonth = now.getMonth() + 1;
+    if (expYear < currentYear || (expYear === currentYear && expMonth < currentMonth)) {
+        return { valid: false, error: 'Card expiration date is in the past.' };
+    }
+    const cleanCvv = String(cvv || '').trim();
+    if (!/^\d{3,4}$/.test(cleanCvv)) {
+        return { valid: false, error: 'Enter a valid 3 or 4 digit CVV.' };
+    }
+    return { valid: true, cardLast4: cleanCard.slice(-4) };
+}
+
+function validateUpiDetails({ upiId }) {
+    const cleanUpi = String(upiId || '').trim();
+    if (!/^[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9]{2,}$/.test(cleanUpi)) {
+        return { valid: false, error: 'Enter a valid UPI ID (e.g., yourname@okbank).' };
+    }
+    return { valid: true, upiId: cleanUpi };
+}
+
+// Process Premium Payment Route
+app.post('/api/payments', async (req, res) => {
+    try {
+        const {
+            userId,
+            customerName,
+            customerEmail,
+            paymentMethod,
+            cardNumber,
+            expirationDate,
+            cvv,
+            upiId
+        } = req.body;
+
+        if (!['card', 'upi'].includes(paymentMethod)) {
+            return res.status(400).json({ error: 'Please select a valid payment method (card or upi).' });
+        }
+
+        const validation = paymentMethod === 'card'
+            ? validateCardDetails({ cardNumber, expirationDate, cvv })
+            : validateUpiDetails({ upiId });
+
+        if (!validation.valid) {
+            return res.status(400).json({ error: validation.error });
+        }
+
+        let matchedUser = null;
+        if (userId && mongoose.Types.ObjectId.isValid(userId)) {
+            matchedUser = await User.findById(userId);
+        } else if (customerEmail && String(customerEmail).trim()) {
+            matchedUser = await User.findOne({ email: String(customerEmail).trim() });
+        }
+
+        const transactionId = `TXN-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+        const payment = new Payment({
+            userId: matchedUser ? matchedUser._id : null,
+            customerName: String(customerName || (matchedUser && matchedUser.name) || 'Guest').trim(),
+            customerEmail: String(customerEmail || (matchedUser && matchedUser.email) || '').trim(),
+            plan: 'Diet Planning & Trainers Monitoring',
+            amount: 99,
+            currency: 'INR',
+            paymentMethod,
+            cardLast4: validation.cardLast4 || null,
+            upiId: validation.upiId || null,
+            transactionId,
+            status: 'completed'
+        });
+        await payment.save();
+
+        if (matchedUser) {
+            matchedUser.isPremium = true;
+            matchedUser.premiumSince = new Date();
+            await matchedUser.save();
+        }
+
+        res.status(201).json({
+            success: true,
+            message: 'Payment completed successfully!',
+            isPremium: true,
+            payment: {
+                transactionId: payment.transactionId,
+                amount: payment.amount,
+                currency: payment.currency,
+                plan: payment.plan,
+                paymentMethod: payment.paymentMethod,
+                cardLast4: payment.cardLast4,
+                upiId: payment.upiId,
+                customerName: payment.customerName,
+                customerEmail: payment.customerEmail,
+                status: payment.status,
+                createdAt: payment.createdAt
+            }
+        });
+    } catch (err) {
+        console.error('Error processing payment:', err);
+        res.status(500).json({ error: `Payment failed: ${err.message}` });
+    }
+});
+
+// Fetch Payment Receipt by Transaction ID
+app.get('/api/payments/:transactionId', async (req, res) => {
+    try {
+        const payment = await Payment.findOne({ transactionId: req.params.transactionId });
+        if (!payment) {
+            return res.status(404).json({ error: 'Transaction not found.' });
+        }
+        res.json(payment);
+    } catch (err) {
+        res.status(500).json({ error: `Error fetching payment: ${err.message}` });
     }
 });
 

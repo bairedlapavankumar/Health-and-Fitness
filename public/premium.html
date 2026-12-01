@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exercises</title>
+    <title>Premium & Payment | Fitness</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
     <link
       href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet"/>
     <link
@@ -28,105 +34,343 @@
               <li class="link"><a href="exercise.html">Exercises</a></li>
               <li class="link"><a href="trainers.html">Trainers</a></li>
               <li class="link"><a href="premium.html">Premium</a></li>
- 
-              <li  class="dropdown" >
+
+              <li class="dropdown">
                 <button class="dropdown-button">
                 <span>ContactUs</span>
-                <!-- <i class="bi bi-chevron-down"></i> -->
                 </button>
                 <div class="dropdown-menu">
                   <button><a href="mailto:chittireddynikhithreddy@gmail.com">Email <i class="fa-regular fa-envelope"></i></a></button>
                   <button><a href="">999xxxxxx <i class="fa-solid fa-phone"></i></a></button>
                 </div>
               </li>
-              
             </ul>
           </nav>
       </header>
-      
 
-      <section class="section__container price__container" id="price">
-        <h2 class="section__header">Our Plans</h2>
-        <p class="section__description">
-          Our pricing plan comes with various membership tiers, each tailored to
-          cater to different preferences and fitness aspirations.
-        </p>
-        <div class="price__grid">
-          <div class="price__card">
-            <div class="price__content">
-              <h4>Deit Planning & Trainers monitoring</h4>
-              <img style="height: 100px; width:300px ;" src="assets/diet.jpeg" alt="price" />
-              <img src="assets/trainer.webp" alt="price" />
-              <p>
-                Just 99 Rs/-  Only 
-              </p>
-              <hr />
-              <h4>Key Features</h4>
-              <p>Smart workout Deit plan</p>
-              <p>At home workouts</p>
-              <p>Trainer Suggestions</p>
-              <p>Smart workout plan</p>
-            </div>
-           
+      <section class="af-hero-band compact">
+        <div class="af-hero-inner">
+          <div class="af-breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span>Premium Membership</span>
           </div>
-          <div class="price__card">
-            <div class="price__content">
-              <h4></h4>
-              <div class="payment-section">
-                <h2>Payment Details</h2>
-                <form id="payment-form">
-                    <!-- Card Payment Option -->
-                    <div class="payment-option">
-                        <img src="assets/cards.png" alt="price" />
-                        <input type="radio" id="card" name="payment-method" value="card" checked>
-                        <label for="card">Credit/Debit Card</label>
-                    </div>
-            
-                    <div class="card-payment">
-                        <div class="input-group">
-                            <label for="card-number">Card Number</label>
-                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
-                        </div>
-                        <div class="input-group">
-                            <label for="expiration-date">Expiration Date</label>
-                            <input type="text" id="expiration-date" placeholder="MM/YY">
-                        </div>
-                        <div class="input-group">
-                            <label for="cvv">CVV</label>
-                            <input type="text" id="cvv" placeholder="123">
-                        </div>
-                    </div>
-            
-                    <!-- UPI Payment Option -->
-                    <div class="payment-option">
-                        <img src="assets/upi.png" alt="price" />
-                        <input type="radio" id="upi" name="payment-method" value="upi">
-                        <label for="upi">UPI</label>
-                        
-                    </div>
-            
-                    <div class="upi-payment">
-                        <div class="input-group">
-                            <label for="upi-id">UPI ID</label>
-                            <input type="text" id="upi-id" placeholder="yourname@bank">
-                        </div>
-                    </div>
-            
-                    <input class="btn" type="submit" value="Proceed to Payment">
-                </form>
-            </div>
-            <script>
-              document.getElementById("payment-form").addEventListener("submit", function(event) {
-                  event.preventDefault(); // Prevents actual form submission
-                  alert("Payment Done!");
-                  window.location.href = "premiumuser.html"; // Redirects to premiumuser.html
-              });
-          </script>
-          
+          <h1 class="section__header">Unlock Smart Coaching &amp; Diet Planning</h1>
+          <p class="section__description">
+            Get full access to personalized calorie &amp; macro plans, 1-on-1 trainer
+            appointments, and 24/7 fitness assistant support for a one-time starter fee of &#8377;99.
+          </p>
         </div>
       </section>
-           
-              
-<center> <h4>Our Resources grow you more Mentally and physical <i class="fa-solid fa-face-smile"></i></h4> </center>
+
+      <section class="section__container price__container" id="price">
+        <h2 class="section__header">Complete Your Membership</h2>
+        <p class="section__description">
+          Choose Credit/Debit Card or UPI below to activate your Premium Dashboard immediately.
+        </p>
+        <div class="price__grid premium-checkout-grid">
+          <div class="price__card plan-overview-card">
+            <div class="price__content">
+              <span class="plan-tag">Most Popular</span>
+              <h4>Diet Planning &amp; Trainers Monitoring</h4>
+              <div class="plan-media">
+                <img src="assets/diet.jpeg" alt="Diet plan" />
+                <img src="assets/trainer.webp" alt="Trainer monitoring" />
+              </div>
+              <div class="plan-price">
+                <span class="plan-amount">&#8377;99</span>
+                <span class="plan-period">one-time / starter</span>
+              </div>
+              <hr />
+              <h4>Key Features</h4>
+              <ul class="plan-features">
+                <li><i class="fa-solid fa-check"></i> Smart workout &amp; diet plan</li>
+                <li><i class="fa-solid fa-check"></i> Guided at-home workouts</li>
+                <li><i class="fa-solid fa-check"></i> 1-on-1 trainer appointment booking</li>
+                <li><i class="fa-solid fa-check"></i> Interactive fitness assistant chat</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="price__card payment-card">
+            <div class="price__content">
+              <div class="payment-section">
+                <h2>Payment Details</h2>
+
+                <div id="already-premium-banner" class="premium-banner">
+                  Your account already has Premium access.
+                  <a href="premiumuser.html">Open Premium Dashboard</a>
+                </div>
+
+                <div class="payment-summary">
+                  <span>Premium Membership</span>
+                  <span>&#8377;99.00</span>
+                </div>
+
+                <form id="payment-form" novalidate>
+                    <div class="input-group">
+                        <label for="customer-name">Full Name</label>
+                        <input type="text" id="customer-name" placeholder="Enter your name">
+                    </div>
+                    <div class="input-group">
+                        <label for="customer-email">Email Address</label>
+                        <input type="email" id="customer-email" placeholder="you@example.com">
+                    </div>
+
+                    <div class="method-tabs">
+                        <label class="payment-option active" id="option-card" for="card">
+                            <input type="radio" id="card" name="payment-method" value="card" checked>
+                            <img src="assets/cards.png" alt="Card" />
+                            <span>Card</span>
+                        </label>
+                        <label class="payment-option" id="option-upi" for="upi">
+                            <input type="radio" id="upi" name="payment-method" value="upi">
+                            <img src="assets/upi.png" alt="UPI" />
+                            <span>UPI</span>
+                        </label>
+                    </div>
+
+                    <div id="card-fields" class="card-payment active">
+                        <div class="input-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="expiration-date">Expiration Date</label>
+                                <input type="text" id="expiration-date" inputmode="numeric" maxlength="5" placeholder="MM/YY">
+                            </div>
+                            <div class="input-group">
+                                <label for="cvv">CVV</label>
+                                <input type="password" id="cvv" inputmode="numeric" maxlength="4" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="upi-fields" class="upi-payment">
+                        <div class="input-group">
+                            <label for="upi-id">UPI ID</label>
+                            <input type="text" id="upi-id" placeholder="yourname@okbank">
+                        </div>
+                    </div>
+
+                    <div id="payment-error" class="payment-error" role="alert"></div>
+
+                    <button id="pay-submit-btn" class="btn pay-btn" type="submit">Pay &#8377;99 Now</button>
+                </form>
+
+                <div id="payment-receipt" class="payment-receipt">
+                    <div class="receipt-header">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <h3>Payment Successful!</h3>
+                        <p>Your Premium membership is now active.</p>
+                    </div>
+                    <ul class="receipt-details">
+                        <li><span>Transaction ID</span><span id="receipt-txn">-</span></li>
+                        <li><span>Plan</span><span id="receipt-plan">-</span></li>
+                        <li><span>Amount Paid</span><span id="receipt-amount">-</span></li>
+                        <li><span>Method</span><span id="receipt-method">-</span></li>
+                        <li><span>Date</span><span id="receipt-date">-</span></li>
+                    </ul>
+                    <a class="receipt-cta" href="premiumuser.html">Go to Premium Dashboard</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="section__container footer__container">
+          <div class="footer__col">
+            <div class="footer__logo">
+              <a href="index.html"><img src="assets/logo2.png" alt="logo" />Fitness</a>
+            </div>
+            <p>Our resources help you grow stronger mentally and physically every day.</p>
+          </div>
+          <div class="footer__col">
+            <h4>Quick Links</h4>
+            <div class="footer__links">
+              <a href="index.html">Home</a>
+              <a href="exercise.html">Exercises</a>
+              <a href="trainers.html">Trainers</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer__bar">
+          Copyright &copy; 2026 Fitness. All rights reserved.
+        </div>
+      </footer>
+
+      <script>
+        (function () {
+          const form = document.getElementById("payment-form");
+          const cardRadio = document.getElementById("card");
+          const upiRadio = document.getElementById("upi");
+          const optionCard = document.getElementById("option-card");
+          const optionUpi = document.getElementById("option-upi");
+          const cardFields = document.getElementById("card-fields");
+          const upiFields = document.getElementById("upi-fields");
+
+          const nameInput = document.getElementById("customer-name");
+          const emailInput = document.getElementById("customer-email");
+          const cardNumberInput = document.getElementById("card-number");
+          const expirationInput = document.getElementById("expiration-date");
+          const cvvInput = document.getElementById("cvv");
+          const upiIdInput = document.getElementById("upi-id");
+          const errorBox = document.getElementById("payment-error");
+          const submitBtn = document.getElementById("pay-submit-btn");
+          const receiptBox = document.getElementById("payment-receipt");
+          const premiumBanner = document.getElementById("already-premium-banner");
+
+          // Pre-fill from logged-in user if available
+          const storedName = localStorage.getItem("userName");
+          const storedEmail = localStorage.getItem("userEmail");
+          if (storedName) nameInput.value = storedName;
+          if (storedEmail) emailInput.value = storedEmail;
+          if (localStorage.getItem("isPremium") === "true") {
+            premiumBanner.classList.add("visible");
+          }
+
+          function showError(msg) {
+            errorBox.textContent = msg;
+            errorBox.classList.add("visible");
+          }
+
+          function clearError() {
+            errorBox.textContent = "";
+            errorBox.classList.remove("visible");
+          }
+
+          function syncPaymentMethodUI() {
+            const isCard = cardRadio.checked;
+            cardFields.classList.toggle("active", isCard);
+            upiFields.classList.toggle("active", !isCard);
+            optionCard.classList.toggle("active", isCard);
+            optionUpi.classList.toggle("active", !isCard);
+            clearError();
+          }
+
+          cardRadio.addEventListener("change", syncPaymentMethodUI);
+          upiRadio.addEventListener("change", syncPaymentMethodUI);
+          syncPaymentMethodUI();
+
+          // Format card number as groups of 4 digits
+          cardNumberInput.addEventListener("input", function () {
+            const digits = this.value.replace(/\D/g, "").slice(0, 16);
+            this.value = digits.replace(/(.{4})/g, "$1 ").trim();
+          });
+
+          // Format expiration date as MM/YY
+          expirationInput.addEventListener("input", function () {
+            const digits = this.value.replace(/\D/g, "").slice(0, 4);
+            this.value = digits.length > 2 ? digits.slice(0, 2) + "/" + digits.slice(2) : digits;
+          });
+
+          // Restrict CVV to digits only
+          cvvInput.addEventListener("input", function () {
+            this.value = this.value.replace(/\D/g, "").slice(0, 4);
+          });
+
+          function validateClientInput(method) {
+            if (emailInput.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+              return "Please enter a valid email address.";
+            }
+            if (method === "card") {
+              const digits = cardNumberInput.value.replace(/\D/g, "");
+              if (digits.length < 13 || digits.length > 19) {
+                return "Enter a valid 13 to 19 digit card number.";
+              }
+              const expMatch = expirationInput.value.trim().match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+              if (!expMatch) {
+                return "Enter a valid expiration date in MM/YY format.";
+              }
+              const expMonth = Number(expMatch[1]);
+              const expYear = 2000 + Number(expMatch[2]);
+              const now = new Date();
+              if (expYear < now.getFullYear() || (expYear === now.getFullYear() && expMonth < now.getMonth() + 1)) {
+                return "Your card has expired.";
+              }
+              if (!/^\d{3,4}$/.test(cvvInput.value.trim())) {
+                return "Enter a valid 3 or 4 digit CVV.";
+              }
+            } else {
+              if (!/^[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9]{2,}$/.test(upiIdInput.value.trim())) {
+                return "Enter a valid UPI ID (e.g., yourname@okbank).";
+              }
+            }
+            return null;
+          }
+
+          form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            clearError();
+
+            const paymentMethod = cardRadio.checked ? "card" : "upi";
+            const validationError = validateClientInput(paymentMethod);
+            if (validationError) {
+              showError(validationError);
+              return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Processing Payment...";
+
+            try {
+              const payload = {
+                userId: localStorage.getItem("userId") || null,
+                customerName: nameInput.value.trim(),
+                customerEmail: emailInput.value.trim(),
+                paymentMethod,
+                cardNumber: paymentMethod === "card" ? cardNumberInput.value : undefined,
+                expirationDate: paymentMethod === "card" ? expirationInput.value : undefined,
+                cvv: paymentMethod === "card" ? cvvInput.value : undefined,
+                upiId: paymentMethod === "upi" ? upiIdInput.value.trim() : undefined
+              };
+
+              const response = await fetch("/api/payments", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+              });
+
+              const data = await response.json();
+              if (!response.ok) {
+                showError(data.error || "Payment failed. Please check your details.");
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Pay \u20B999 Now";
+                return;
+              }
+
+              localStorage.setItem("isPremium", "true");
+              localStorage.setItem("lastTransactionId", data.payment.transactionId);
+              if (data.payment.customerEmail) {
+                localStorage.setItem("userEmail", data.payment.customerEmail);
+              }
+              if (data.payment.customerName && data.payment.customerName !== "Guest") {
+                localStorage.setItem("userName", data.payment.customerName);
+              }
+
+              document.getElementById("receipt-txn").textContent = data.payment.transactionId;
+              document.getElementById("receipt-plan").textContent = data.payment.plan;
+              document.getElementById("receipt-amount").textContent = "\u20B9" + data.payment.amount + " " + data.payment.currency;
+              document.getElementById("receipt-method").textContent =
+                data.payment.paymentMethod === "card"
+                  ? "Card (\u2022\u2022\u2022\u2022 " + data.payment.cardLast4 + ")"
+                  : "UPI (" + data.payment.upiId + ")";
+              document.getElementById("receipt-date").textContent = new Date(data.payment.createdAt).toLocaleString();
+
+              form.style.display = "none";
+              premiumBanner.classList.remove("visible");
+              receiptBox.classList.add("visible");
+            } catch (err) {
+              console.error("Payment request error:", err);
+              showError("Network error while processing payment. Please try again.");
+              submitBtn.disabled = false;
+              submitBtn.textContent = "Pay \u20B999 Now";
+            }
+          });
+        })();
+      </script>
 </body>
 </html>

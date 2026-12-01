@@ -1,108 +1,219 @@
-/* styles.css */
-/* body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-} */
-
 .deit-container {
-    background: #fff;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
     padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
-    width: 100%; 
-    max-width: 1200px; 
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
     display: none;
-    z-index: 1;
-}
-
-
-
-.deit-container-open{
-    display: flex;
-    flex-direction: column ;
-}
-
-.deit-container-title{
-    display: flex;
     align-items: center;
     justify-content: center;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.deit-container.deit-container-open {
+    display: flex;
+}
+
+.deit-container-inner {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.deit-container-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .deit-container-title h1 {
-    font-size: 24px;
-    margin-bottom: 20px;
-    text-align: center;
-}
-.deit-container-title button{
-    position: absolute;
-    right: 0px;
-    top: 0px;
-    text-decoration: none;
-    border: none;
-    font-weight: 400;
-    font-size: 16px;
-    padding: 10px 20px 10px 20px;
-    background-color: #e60505;
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
-    border-bottom-right-radius: 0px;
-    height: 45px;
-  
+    font-size: 1.45rem;
+    margin: 0;
+    color: #0f172a;
 }
 
+.diet-close-btn {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    height: auto;
+    transition: background-color 0.2s;
+}
+
+.diet-close-btn:hover {
+    background-color: #e2e8f0;
+}
 
 .deit-container form {
     display: flex;
     flex-direction: column;
+    gap: 14px;
 }
 
-.deit-container .row {
+.diet-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.diet-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.diet-field {
     display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 10px;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
 }
 
-.deit-container .row label {
-    gap:10px
-   
+.diet-field label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #334155;
 }
 
-.deit-container .row select{
-    height: 30px;
-
+.diet-field input,
+.diet-field select {
+    width: 100%;
+    height: 44px;
+    padding: 8px 12px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #0f172a;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: inherit;
+    margin: 0;
 }
 
-.row input,
-.row select,
-form button {
-    flex: 1;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+.diet-field input:focus,
+.diet-field select:focus {
+    outline: none;
+    border-color: #7c2ae8;
+    box-shadow: 0 0 0 3px rgba(124, 42, 232, 0.14);
 }
 
-.deit-container form button {
-    background-color: #28a745;
-    color: #fff;
+.diet-error {
+    display: none;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+}
+
+.diet-error.visible {
+    display: block;
+}
+
+.diet-submit-btn {
+    height: 46px;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #5b2182 0%, #9333ea 100%);
+    color: #ffffff;
     border: none;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
-    margin-top: 10px;
+    margin-top: 4px;
+    transition: filter 0.2s;
 }
 
-.deit-container form button:hover {
-    background-color: #218838;
+.diet-submit-btn:hover {
+    filter: brightness(1.05);
 }
 
-#results {
-    margin-top: 20px;
+.diet-results {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.diet-results h2 {
+    font-size: 1.1rem;
+    margin: 0 0 12px;
+    color: #0f172a;
+}
+
+.macro-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.macro-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+}
+
+.macro-label {
+    display: block;
+    font-size: 0.78rem;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+}
+
+.macro-value {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.diet-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #f5f0ff;
+    border: 1px solid #d8b4fe;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 0.92rem;
+    color: #2e0d3d;
+}
+
+.diet-summary-list p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+    .diet-grid-3,
+    .diet-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .macro-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
