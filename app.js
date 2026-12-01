@@ -10,7 +10,7 @@ const app = express();
 // Middleware to parse URL-encoded data and JSON payloads
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json()); // This is needed to parse JSON bodies
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 
 // MongoDB Connection
 const connectDB = async () => {

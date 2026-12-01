@@ -13,6 +13,8 @@
   />
   <link rel="stylesheet" href="styles.css" />
   <title>Trainer Dashboard | Fitness</title>
+  <script src="auth.js"></script>
+  <script>requireAuth("trainer");</script>
   <style>
     .trainer-main {
       max-width: 1200px;
@@ -119,19 +121,8 @@
   </main>
 
   <script>
-    document.querySelector('.btn[data-open]').addEventListener('click', async () => {
-      try {
-        const response = await fetch('/logout', { method: 'POST' });
-
-        if (response.ok) {
-          localStorage.removeItem('trainerId');
-          window.location.href = '/'; 
-        } else {
-          console.error('Error logging out');
-        }
-      } catch (error) {
-        console.error('Error logging out:', error);
-      }
+    document.querySelector('.btn[data-open]').addEventListener('click', () => {
+      logoutUser();
     });
 
     async function fetchTrainerAppointments() {

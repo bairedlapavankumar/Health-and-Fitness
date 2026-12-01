@@ -46,6 +46,9 @@
 
           if (response.ok) {
             console.log("Redirecting to:", data.redirect);
+            if (data.role) {
+              localStorage.setItem("userRole", data.role);
+            }
             if (data.userId) {
               localStorage.setItem("userId", data.userId);
             }

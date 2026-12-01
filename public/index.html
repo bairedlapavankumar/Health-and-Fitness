@@ -13,6 +13,8 @@
     />
     <link rel="stylesheet" href="styles.css" />
     <title>Fitness | Smart Workouts, Diet &amp; Coaching</title>
+    <script src="auth.js"></script>
+    <script>requireAuth();</script>
   </head>
   <body>
     <header class="header">
@@ -53,7 +55,7 @@
       <p>We respect your privacy. Your information will not be shared with third parties.</p>
       <p>Stay Healthy <i class="fa-regular fa-face-smile"></i></p>
       <div>
-        <button class="modal-btn"><a href="login.html">Logout</a></button>
+        <button class="modal-btn" type="button" onclick="logoutUser()">Logout</button>
         <button class="modal-btn" data-close>Close</button>
       </div>
     </dialog>
