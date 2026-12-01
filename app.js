@@ -70,7 +70,7 @@ const Appointments = mongoose.model('Appointments', appointmentSchema);
 
 // Routes
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'login.html'));
+    res.sendFile(path.join(__dirname, 'public', 'landing.html'));
 });
 
 // Signup Route
@@ -84,7 +84,7 @@ app.post('/signup', async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, 10);
         const newUser = new User({ email, username, name, password: hashedPassword, role });
         await newUser.save();
-        res.redirect('/');
+        res.redirect('/login.html');
     } catch (err) {
         res.status(500).json({ error: `Error occurred: ${err.message}` });
     }
